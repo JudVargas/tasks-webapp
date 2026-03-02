@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Listado de tareas {% endblock %}
+
+{% block body %}
+
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Listado de tareas</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="taskTable" class="table table-striped table-hover table-bordered align-middle">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>Valor</th>
+                        <th>Proyecto</th>
+                        <th>Usuario asignado</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody> 
+                {% for task in tasks %} 
+                    <tr>
+                        <td>{{ task.id }}</td>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.description }}</td>
+                        <td>${{ task.value }}</td>
+                        <td>{{ task.project.name }}</td>
+                        <td>{{ task.user.name }}</td>
+                        <td> {% if task.state.value == 'completed' %} 
+                                <span class="badge bg-success w-100">Completed</span> 
+                            {% elseif task.state.value == 'in_progress' %} 
+                                <span class="badge bg-info w-100">In Progress</span> 
+                            {% elseif task.state.value == 'pending' %} 
+                                <span class="badge bg-warning text-dark w-100">Pending</span> 
+                            {% elseif task.state.value == 'cancelled' %} 
+                                <span class="badge bg-danger w-100">Cancelled</span> 
+                            {% else %} 
+                                <span class="badge bg-secondary w-100">{{ task.state.value }}</span> 
+                            {% endif %} 
+                        </td>
+                    </tr> 
+                    {% else %} 
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No hay tareas disponibles.</td>
+                    </tr> 
+                {% endfor %} 
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer text-muted text-end"> Total de tareas: {{ tasks|length }} </div>
+</div>
+
+{% endblock %}
